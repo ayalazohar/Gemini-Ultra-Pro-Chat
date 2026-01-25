@@ -1,7 +1,6 @@
 {
   "name": "ai-mail-project",
   "version": "1.0.0",
-  
   "type": "module",
   "main": "index.js",
   "scripts": {
@@ -13,7 +12,9 @@
   "description": "AI Text Rewriting Tool",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
     "node-fetch": "^3.3.2"
   }
 }
