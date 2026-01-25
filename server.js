@@ -12,7 +12,7 @@ const app = express();
 const PORT = 3000;
 
 
-const API_KEY = process.env.API_KEY;
+const apiKey = process.env.API_KEY;
 
 app.use(cors());
 app.use(express.json());
@@ -77,7 +77,3 @@ app.post('/generate', async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
-
-API_KEY=AIzaSyDArNO1VtfDRu779y0j_GCGysD8cIVpaMiM
-
-AIzaSyArNO1VtfDRu779y0j_GCGysD8cIVpaMiM
