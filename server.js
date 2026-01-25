@@ -12,7 +12,7 @@ const app = express();
 const PORT = 3000;
 
 
-const apiKey = process.env.API_KEY;
+const API_KEY = process.env.API_KEY;
 
 app.use(cors());
 app.use(express.json());
