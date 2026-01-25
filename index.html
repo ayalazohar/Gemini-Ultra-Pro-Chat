@@ -4,454 +4,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TextStudio AI - Smart Editor</title>
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2333CCFF'%3E%3Cpath d='M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z' /%3E%3C/svg%3E">
+    <title>TextStudio Ultra - AI Workspace</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%234b90ff' d='M290.74 93.24l128.02 128.02-277.99 277.99-114.14 12.6C11.35 513.54-1.56 500.62.14 485.34l12.7-114.22 277.9-277.88zm207.2-19.06l-60.11-60.11c-18.75-18.75-49.16-18.75-67.91 0l-56.55 56.55 128.02 128.02 56.55-56.55c18.75-18.76 18.75-49.16 0-67.91z'/%3E%3C/svg%3E">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --bg-color: #0f1012;
-            --surface-color: #1e1f20;
-            --glass-bg: rgba(30, 31, 32, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.08);
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f1012',
+                        surface: '#1e1f20',
+                        accent: '#4b90ff',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in': 'slideIn 0.3s ease-out forwards',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
         }
+    </script>
 
+    <style>
         body {
-            background-color: var(--bg-color);
-            background-image: radial-gradient(circle at 50% 0%, #1a1b20 0%, #0f1012 60%);
+            background-color: #0f1012;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(75, 144, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 85, 70, 0.1) 0px, transparent 50%);
             font-family: 'Heebo', sans-serif;
             color: #e3e3e3;
             height: 100vh;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
         }
 
-        /* Scrollbar Styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #444746;
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #5e5e5e;
-        }
-
-        /* Animations */
-        .gradient-text {
-            background: linear-gradient(to right, #4285f4, #9b72cb, #ff5546, #4285f4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 300% auto;
-            animation: shine 5s linear infinite;
-        }
-
-        @keyframes shine {
-            to {
-                background-position: 300% center;
-            }
-        }
-
-        .message-enter {
-            animation: slideUpFade 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        @keyframes slideUpFade {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Glassmorphism Classes */
+        /* Glassmorphism Ultra */
         .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
+            background: rgba(30, 31, 32, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
         }
 
-        /* Luxury Cards Styling */
-        .luxury-card {
-            background: rgba(20, 20, 22, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        .glass-input {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-input:focus-within {
+            border-color: rgba(75, 144, 255, 0.5);
+            background: rgba(25, 25, 30, 0.8);
+            box-shadow: 0 0 20px rgba(75, 144, 255, 0.15);
         }
 
-        .luxury-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 12px;
-            padding: 1px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0.5;
-        }
-
-        .luxury-card:hover {
-            transform: translateY(-5px) scale(1.02);
-            background: rgba(30, 30, 35, 0.8);
-            border-color: rgba(66, 133, 244, 0.3);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(66, 133, 244, 0.1);
-        }
-
-        .luxury-card .icon-box {
-            transition: transform 0.4s ease;
-        }
-
-        .luxury-card:hover .icon-box {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        /* Typing Indicator */
-        .typing-dot {
-            width: 6px;
-            height: 6px;
-            background: #8e918f;
-            border-radius: 50%;
-            animation: typing 1.4s infinite ease-in-out both;
-        }
-
-        .typing-dot:nth-child(1) {
-            animation-delay: -0.32s;
-        }
-
-        .typing-dot:nth-child(2) {
-            animation-delay: -0.16s;
-        }
-
-        @keyframes typing {
-
-            0%,
-            80%,
-            100% {
-                transform: scale(0);
-            }
-
-            40% {
-                transform: scale(1);
-            }
-        }
-
-        /* Profile Selection Hover */
+        /* Profile Modal Styling */
         .profile-card {
             transition: all 0.3s ease;
             cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
         }
-
         .profile-card:hover {
             transform: translateY(-5px);
             border-color: #4b90ff;
+            background: rgba(75, 144, 255, 0.1);
             box-shadow: 0 10px 30px rgba(75, 144, 255, 0.15);
         }
 
-        /* Markdown Styles */
-        .prose strong {
-            color: #8ab4f8;
-            font-weight: 600;
+        /* Google Button Style */
+        .google-btn {
+            background: white;
+            color: #333;
+            transition: all 0.2s;
+        }
+        .google-btn:hover {
+            background: #f1f1f1;
+            transform: scale(1.02);
         }
 
-        .prose p {
-            margin-bottom: 0.8em;
-            line-height: 1.6;
-        }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #52525b; }
 
-        .prose code {
-            background: #2d2f31;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
-            color: #ff8b8b;
+        /* Typing & Markdown */
+        .prose strong { color: #60a5fa; font-weight: 700; }
+        .prose ul { list-style-type: disc; padding-right: 1.5em; margin-bottom: 1em; }
+        .prose h1, .prose h2, .prose h3 { color: white; font-weight: bold; margin-top: 1em; margin-bottom: 0.5em; }
+        
+        /* Voice Pulse */
+        .recording-pulse {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            animation: recordPulse 1.5s infinite cubic-bezier(0.66, 0, 0, 1);
+        }
+        @keyframes recordPulse { to { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } }
+
+        /* Style Card Hover */
+        .style-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .style-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.4);
         }
     </style>
 </head>
 
-<body class="relative">
+<body class="flex flex-row">
 
-    <div id="profileModal"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1012] transition-all duration-700">
-        <div class="text-center w-full max-w-2xl px-6">
-            <h1 class="text-4xl md:text-5xl font-bold mb-2 gradient-text pb-2">ברוכים הבאים</h1>
-            <p class="text-gray-400 mb-10 text-lg">מי את/ה?</p>
+    <div id="profileModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#0f1012]/95 backdrop-blur-xl transition-all duration-700">
+        <div class="text-center w-full max-w-4xl px-6 animate-fade-in relative">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3 text-white">ברוכים הבאים</h1>
+            <p class="text-gray-400 mb-8 text-lg font-light">איך תרצו להתחבר?</p>
 
-            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
-                <div onclick="selectProfile('male')"
-                    class="profile-card glass-panel p-6 rounded-2xl w-64 border border-[#333] hover:bg-[#252627]">
-                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-blue-500/10 p-1">
-                        <img src="https://eyaldrori.co.il/wp-content/uploads/2020/09/1-1-300x300.jpg"
-                            class="w-full h-full rounded-full object-cover">
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-stretch">
+                <div onclick="selectProfile('male')" class="profile-card glass-panel p-6 rounded-2xl w-full md:w-64 flex flex-col items-center">
+                    <div class="w-24 h-24 mb-4 rounded-full bg-blue-500/10 p-1 border border-blue-500/30">
+                        <img src="https://eyaldrori.co.il/wp-content/uploads/2020/09/1-1-300x300.jpg" class="w-full h-full rounded-full object-cover">
                     </div>
-                    <h3 class="text-xl font-medium text-white">גבר</h3>
-                    <p class="text-sm text-gray-500 mt-2">להמשך</p>
+                    <h3 class="text-xl font-bold text-white">גבר</h3>
+                    <p class="text-sm text-gray-500 mt-1">אורח</p>
                 </div>
 
-                <div onclick="selectProfile('female')"
-                    class="profile-card glass-panel p-6 rounded-2xl w-64 border border-[#333] hover:bg-[#252627]">
-                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-pink-500/10 p-1">
-                        <img src="https://eyaldrori.co.il/wp-content/uploads/2020/06/Group-16.png"
-                            class="w-full h-full rounded-full object-cover">
+                <div onclick="selectProfile('female')" class="profile-card glass-panel p-6 rounded-2xl w-full md:w-64 flex flex-col items-center">
+                    <div class="w-24 h-24 mb-4 rounded-full bg-pink-500/10 p-1 border border-pink-500/30">
+                        <img src="https://eyaldrori.co.il/wp-content/uploads/2020/06/Group-16.png" class="w-full h-full rounded-full object-cover">
                     </div>
-                    <h3 class="text-xl font-medium text-white">אישה</h3>
-                    <p class="text-sm text-gray-500 mt-2">להמשך</p>
+                    <h3 class="text-xl font-bold text-white">אישה</h3>
+                    <p class="text-sm text-gray-500 mt-1">אורחת</p>
                 </div>
             </div>
+
+            <div class="my-6 flex items-center justify-center gap-4 opacity-50">
+                <div class="h-[1px] bg-white/20 w-16"></div>
+                <span class="text-sm text-white">או</span>
+                <div class="h-[1px] bg-white/20 w-16"></div>
+            </div>
+
+            <button onclick="simulateGoogleLogin()" class="google-btn mx-auto flex items-center gap-3 px-8 py-3 rounded-full font-medium text-lg shadow-lg">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-6 h-6">
+                התחבר באמצעות Google
+            </button>
         </div>
     </div>
 
-    <div class="p-4 flex justify-between items-center z-20 glass-panel sticky top-0 mx-4 mt-4 rounded-2xl">
-        <div class="flex items-center gap-3">
-            <span class="text-white font-bold text-xl tracking-wide flex items-center gap-2">
-                <i class="fa-solid fa-pen-nib text-blue-400"></i> TextStudio
-            </span>
-            <span
-                class="text-[10px] uppercase tracking-wider bg-[#333] text-gray-300 px-2 py-0.5 rounded-full font-bold">Pro
-                Editor</span>
-        </div>
-        <div class="flex items-center gap-3">
-            <div class="text-right hidden md:block">
-                <p id="userGreeting" class="text-sm font-medium text-white">שלום</p>
-                <p class="text-xs text-green-400"><i class="fa-solid fa-circle text-[8px] ml-1"></i>מחובר</p>
+    <div id="sidebar" class="w-80 glass-panel border-l border-white/5 flex flex-col transform transition-transform duration-300 absolute md:relative z-50 h-full -translate-x-full md:translate-x-0 right-0">
+        <div class="p-5 border-b border-white/5">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-bold text-gray-300 flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-blue-400"></i> ארכיון
+                </h2>
+                <button onclick="toggleSidebar()" class="md:hidden text-gray-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="w-10 h-10 rounded-full border-2 border-[#333] overflow-hidden">
-                <img id="headerAvatar" src="" alt="User" class="w-full h-full bg-[#1e1f20] object-cover">
-            </div>
-        </div>
-    </div>
-
-    <div id="chatContainer" class="flex-1 overflow-y-auto px-4 pb-4 w-full max-w-4xl mx-auto scroll-smooth mt-2">
-        <div id="welcomeScreen"
-            class="h-full flex flex-col justify-center items-start pt-10 pb-20 transition-all duration-500">
-            <div class="mb-6 inline-block p-3 rounded-2xl bg-[#1e1f20] border border-[#333]">
-                <i class="fa-solid fa-feather-pointed text-2xl text-blue-400"></i>
-            </div>
-            <h1
-                class="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-l from-white via-gray-200 to-gray-500 tracking-tight leading-tight">
-                היי,<br>
-                <span class="gradient-text">איך ננסח את זה?</span>
-            </h1>
-
-            <p class="text-xl text-gray-400 mb-10 h-8 font-light" id="sloganText">אתם כותבים את הטיוטה, אני דואג לכל
-                השאר.</p>
-
-            <div class="w-full mt-2">
-                <div class="flex items-center gap-3 mb-5">
-                    <h2 class="text-lg font-bold text-white tracking-wider uppercase flex items-center gap-2">
-                        <i class="fa-solid fa-wand-sparkles text-purple-400"></i> Magic Studio
-                    </h2>
-                    <div class="h-[1px] bg-gradient-to-l from-transparent via-[#333] to-transparent flex-1"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-
-                    <button onclick="fillInput('שכתב את הטקסט הבא בסגנון רשמי, מקצועי ומכובד:')"
-                        class="luxury-card group text-right p-5 rounded-2xl">
-                        <div class="flex justify-between items-start mb-2">
-                            <div
-                                class="icon-box w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20 group-hover:bg-blue-500/20 group-hover:border-blue-500/40">
-                                <i class="fa-solid fa-briefcase text-blue-400"></i>
-                            </div>
-                            <i
-                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-blue-400 text-sm"></i>
-                        </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-blue-300 transition-colors">רשמי
-                            ומקצועי</h3>
-                        <p class="text-gray-400 text-sm font-light">למיילים, מכתבים ומסמכים חשובים</p>
-                    </button>
-
-                    <button onclick="fillInput('הפוך את הטקסט הבא לשיווקי, משכנע ומוכר:')"
-                        class="luxury-card group text-right p-5 rounded-2xl">
-                        <div class="flex justify-between items-start mb-2">
-                            <div
-                                class="icon-box w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/20 group-hover:bg-purple-500/20 group-hover:border-purple-500/40">
-                                <i class="fa-solid fa-bullhorn text-purple-400"></i>
-                            </div>
-                            <i
-                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-purple-400 text-sm"></i>
-                        </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-purple-300 transition-colors">
-                            שיווקי ומשכנע</h3>
-                        <p class="text-gray-400 text-sm font-light">קופירייטינג, מודעות ומכירות</p>
-                    </button>
-
-                    <button onclick="fillInput('כתוב את זה בסגנון יצירתי, קליל, שנון וזורם:')"
-                        class="luxury-card group text-right p-5 rounded-2xl">
-                        <div class="flex justify-between items-start mb-2">
-                            <div
-                                class="icon-box w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center border border-pink-500/20 group-hover:bg-pink-500/20 group-hover:border-pink-500/40">
-                                <i class="fa-solid fa-file-pen text-pink-400"></i>
-                            </div>
-                            <i
-                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-pink-400 text-sm"></i>
-                        </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-pink-300 transition-colors">יצירתי
-                            וקליל</h3>
-                        <p class="text-gray-400 text-sm font-light">לבלוגים, סושיאל ותוכן ויראלי</p>
-                    </button>
-
-                    <button onclick="fillInput('פשט את הטקסט והסבר אותו במילים פשוטות וברורות:')"
-                        class="luxury-card group text-right p-5 rounded-2xl">
-                        <div class="flex justify-between items-start mb-2">
-                            <div
-                                class="icon-box w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center border border-green-500/20 group-hover:bg-green-500/20 group-hover:border-green-500/40">
-                                <i class="fa-solid fa-spell-check text-green-400"></i>
-                            </div>
-                            <i
-                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-green-400 text-sm"></i>
-                        </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-green-300 transition-colors">פישוט
-                            והבהרה</h3>
-                        <p class="text-gray-400 text-sm font-light">הסברים פשוטים בגובה העיניים</p>
-                    </button>
-
-                </div>
-            </div>
+            
+            <button onclick="startNewChat()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20">
+                <i class="fa-solid fa-plus"></i> צ'אט חדש
+            </button>
         </div>
 
-        <div id="messagesList" class="flex flex-col gap-6 pb-32 pt-10"></div>
-
-        <div id="loadingState" class="hidden flex items-start gap-4 mt-4 px-4">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-red-500 p-[1px] animate-spin-slow">
-                <div class="w-full h-full bg-[#131314] rounded-full flex items-center justify-center">
-                    <i class="fa-solid fa-star text-[10px] text-white"></i>
-                </div>
-            </div>
-            <div class="glass-panel px-4 py-3 rounded-2xl rounded-tr-none flex gap-1 items-center h-12">
-                <div class="typing-dot"></div>
-                <div class="typing-dot"></div>
-                <div class="typing-dot"></div>
-            </div>
+        <div id="historyList" class="flex-1 overflow-y-auto p-2 space-y-1">
+            <div class="text-center text-gray-500 text-sm mt-10">אין היסטוריה עדיין...</div>
+        </div>
+        <div class="p-4 border-t border-white/5">
+            <button onclick="clearHistory()" class="w-full py-2 text-xs text-red-400 hover:text-red-300 transition-colors flex items-center justify-center gap-2 rounded-lg hover:bg-red-500/10">
+                <i class="fa-solid fa-trash"></i> נקה הכל
+            </button>
         </div>
     </div>
 
-    <div
-        class="w-full bg-gradient-to-t from-[#0f1012] via-[#0f1012] to-transparent pt-12 pb-6 px-4 fixed bottom-0 z-40">
-        <div class="max-w-4xl mx-auto">
-            <form id="chatForm" class="relative group">
-                <div
-                    class="glass-panel rounded-3xl transition-all duration-300 group-focus-within:border-blue-500/50 group-focus-within:shadow-[0_0_20px_rgba(66,133,244,0.15)] flex items-end p-2">
-                    <button type="button" class="p-3 text-gray-400 hover:text-white transition-colors hidden md:block"
-                        title="העלאת קובץ">
-                        <i class="fa-solid fa-paperclip text-lg"></i>
+    <div class="flex-1 flex flex-col relative h-full w-full">
+        
+        <div class="h-16 glass-panel border-b border-white/5 flex items-center justify-between px-6 z-40">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div onclick="startNewChat()" class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <i class="fa-solid fa-feather-pointed text-white text-sm"></i>
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">TextStudio <span class="text-blue-400 text-xs uppercase align-top">Ultra</span></span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex flex-col items-end mr-4">
+                    <span id="userGreeting" class="text-sm font-medium text-white">שלום, אורח</span>
+                    <span id="connectionStatus" class="text-[10px] text-gray-400 flex items-center justify-end gap-1"><i class="fa-regular fa-user"></i> לא מחובר</span>
+                </div>
+                
+                <div class="relative group">
+                    <div class="w-10 h-10 rounded-full border-2 border-white/10 overflow-hidden shadow-lg cursor-pointer">
+                        <img id="headerAvatar" src="https://ui-avatars.com/api/?name=Guest&background=random" class="w-full h-full object-cover">
+                    </div>
+                    <div id="loginDropdown" class="absolute left-0 top-12 glass-panel p-2 rounded-xl w-48 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all">
+                        <button onclick="simulateGoogleLogin()" class="w-full text-right px-4 py-2 text-sm text-gray-300 hover:bg-white/10 rounded-lg flex items-center gap-2">
+                            <i class="fa-brands fa-google"></i> התחברות
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatContainer" class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth relative">
+            
+            <div id="welcomeScreen" class="h-full flex flex-col justify-center items-center text-center max-w-5xl mx-auto transition-all duration-500">
+                <div class="mb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-white to-purple-400">
+                        בחר את הסגנון שלך
+                    </h1>
+                    <p class="text-gray-400 text-lg">או פשוט העלה קובץ והתחל לעבוד</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full px-4">
+                    <button onclick="fillInput('שכתב את הטקסט הבא לשפה רשמית, מכובדת ומקצועית:')" class="style-card glass-panel p-6 rounded-2xl text-right group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-cyan-500"></div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 text-blue-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-briefcase text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl text-white font-bold mb-1">רשמי ומקצועי</h3>
+                        <p class="text-sm text-gray-400">למיילים, מכתבים ומסמכים משפטיים</p>
                     </button>
-                    <textarea id="userInput" rows="1" placeholder="הדבק כאן את הטקסט שלך..." required
-                        class="w-full bg-transparent border-none focus:ring-0 p-3 max-h-[150px] overflow-y-auto text-white placeholder-gray-500 resize-none"
-                        oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"></textarea>
-                    <button type="submit" id="sendBtn"
-                        class="p-3 bg-white text-black rounded-full hover:bg-blue-100 transition-all shadow-lg flex items-center justify-center min-w-[44px] min-h-[44px] transform active:scale-95">
-                        <i class="fa-solid fa-arrow-up text-sm"></i>
+
+                    <button onclick="fillInput('הפוך את הטקסט הבא לקליט, שיווקי ומשכנע (קופירייטינג):')" class="style-card glass-panel p-6 rounded-2xl text-right group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 text-purple-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bullhorn text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl text-white font-bold mb-1">שיווקי ומכירתי</h3>
+                        <p class="text-sm text-gray-400">מודעות, פוסטים והנעה לפעולה</p>
+                    </button>
+
+                    <button onclick="fillInput('שכתב בסגנון יצירתי, זורם, שנון וקליל:')" class="style-card glass-panel p-6 rounded-2xl text-right group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 to-rose-500"></div>
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center mb-4 text-pink-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl text-white font-bold mb-1">יצירתי וקליל</h3>
+                        <p class="text-sm text-gray-400">בלוגים, סושיאל ותוכן ויראלי</p>
+                    </button>
+
+                    <button onclick="fillInput('תקן את כל שגיאות הכתיב, הפיסוק והדקדוק:')" class="style-card glass-panel p-6 rounded-2xl text-right group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-emerald-500"></div>
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-4 text-green-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-spell-check text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl text-white font-bold mb-1">הגהה ותיקון</h3>
+                        <p class="text-sm text-gray-400">ניקוי שגיאות ודיוק לשוני</p>
                     </button>
                 </div>
-                <p class="text-center text-[11px] text-[#666] mt-3 flex justify-center items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-[10px]"></i> AI עשוי להציג מידע לא מדויק.
-                </p>
+            </div>
+
+            <div id="messagesList" class="flex flex-col gap-6 pb-4"></div>
+            
+            <div id="loadingState" class="hidden flex items-center gap-3 mt-4 text-gray-400 text-sm animate-pulse px-4">
+                <i class="fa-solid fa-circle-notch fa-spin text-blue-500"></i>
+                <span>ה-AI חושב על ניסוח מבריק...</span>
+            </div>
+        </div>
+
+        <div class="p-4 md:p-6 bg-gradient-to-t from-dark via-dark to-transparent z-40">
+            <form id="chatForm" class="max-w-4xl mx-auto relative">
+                <div class="glass-input rounded-2xl flex flex-col p-2 relative overflow-hidden group">
+                    
+                    <textarea id="userInput" rows="1" placeholder="הקלד, הקלט או גרור קובץ לכאן..." required
+                        class="w-full bg-transparent border-none focus:ring-0 p-3 min-h-[50px] max-h-[200px] text-white placeholder-gray-500 resize-none custom-scrollbar text-base leading-relaxed"
+                        oninput="handleInput(this)"></textarea>
+
+                    <input type="file" id="fileInput" class="hidden" accept=".txt,.md,.json,.csv,.js,.html">
+
+                    <div class="flex justify-between items-center px-2 pt-2 border-t border-white/5 mt-1">
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="voiceBtn" onclick="toggleVoice()" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors" title="הקלדה קולית">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <button type="button" onclick="document.getElementById('fileInput').click()" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors relative group" title="העלאת קובץ טקסט">
+                                <i class="fa-solid fa-paperclip group-hover:-rotate-45 transition-transform"></i>
+                            </button>
+                            
+                            <div id="listeningIndicator" class="hidden text-xs text-red-400 font-medium items-center gap-2">
+                                <div class="w-2 h-2 bg-red-500 rounded-full animate-ping"></div>
+                                מקשיב...
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                             <div class="hidden md:flex flex-col items-end mr-2">
+                                <span id="statsWords" class="text-[10px] text-gray-500 font-mono">0 מילים</span>
+                            </div>
+                            <button type="submit" id="sendBtn" 
+                                class="bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-6 py-2 text-sm font-medium transition-all shadow-lg shadow-blue-600/20 flex items-center gap-2 transform active:scale-95">
+                                <span>שדרג</span>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </form>
         </div>
     </div>
 
+    <div id="toast" class="fixed bottom-5 left-5 glass-panel px-4 py-3 rounded-xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-[100] border-l-4 border-green-500">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMsg" class="text-sm font-medium">הפעולה בוצעה בהצלחה</span>
+    </div>
+
     <script>
+        // DOM Elements
         const form = document.getElementById('chatForm');
         const userInput = document.getElementById('userInput');
         const messagesList = document.getElementById('messagesList');
         const welcomeScreen = document.getElementById('welcomeScreen');
         const loadingState = document.getElementById('loadingState');
         const chatContainer = document.getElementById('chatContainer');
+        const historyList = document.getElementById('historyList');
+        const sidebar = document.getElementById('sidebar');
         const profileModal = document.getElementById('profileModal');
+        const fileInput = document.getElementById('fileInput');
 
-        let userAvatarUrl = '';
-        let userName = '';
-
-        // Slogans - Text Editing Focused
-        const slogans = [
-            "אתם כותבים את הטיוטה, אני דואג לכל השאר.",
-            "מטיוטה מבולגנת לטקסט מלוטש.",
-            "עריכה סגנונית מקצועית ברגע.",
-            "המסר שלכם, הניסוח שלי."
-        ];
-        let sloganIndex = 0;
-        setInterval(() => {
-            const el = document.getElementById('sloganText');
-            el.style.opacity = 0;
-            setTimeout(() => {
-                sloganIndex = (sloganIndex + 1) % slogans.length;
-                el.innerText = slogans[sloganIndex];
-                el.style.opacity = 1;
-            }, 500);
-        }, 4000);
-
-        // Profile Selection - Exact Image Sync
+        // Variables for Profile
         const MALE_IMG = "https://eyaldrori.co.il/wp-content/uploads/2020/09/1-1-300x300.jpg";
         const FEMALE_IMG = "https://eyaldrori.co.il/wp-content/uploads/2020/06/Group-16.png";
+        // Default Google Avatar Simulation
+        const GOOGLE_IMG = "https://lh3.googleusercontent.com/a/ACg8ocL-F4Q_6K7Z5_3d8d6d9d8d6d9d8d6d9d8=s96-c"; 
+        
+        let userAvatarUrl = "https://ui-avatars.com/api/?name=Guest&background=333&color=fff"; // Default guest
+        let history = JSON.parse(localStorage.getItem('textStudioHistory')) || [];
 
+        // --- Init ---
+        renderHistory();
+        
+        // --- Login & Profile Logic ---
+        
         function selectProfile(gender) {
             if (gender === 'male') {
                 userAvatarUrl = MALE_IMG;
-                userName = 'משתמש';
                 document.getElementById('userGreeting').innerText = 'שלום, משתמש';
             } else {
                 userAvatarUrl = FEMALE_IMG;
-                userName = 'משתמשת';
                 document.getElementById('userGreeting').innerText = 'שלום, משתמשת';
             }
+            updateUIState(false); // Guest mode
+        }
 
+        function simulateGoogleLogin() {
+            // This simulates the visual effect of Google Login
+            const btn = document.querySelector('.google-btn');
+            if(btn) btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> מתחבר...';
+            
+            setTimeout(() => {
+                userAvatarUrl = GOOGLE_IMG;
+                document.getElementById('userGreeting').innerText = 'שלום, רועי'; // Example name
+                document.getElementById('connectionStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> מחובר עם Google';
+                document.getElementById('connectionStatus').classList.remove('text-gray-400');
+                document.getElementById('connectionStatus').classList.add('text-green-400');
+                
+                updateUIState(true);
+                showToast('התחברת בהצלחה עם Google');
+            }, 1500);
+        }
+
+        function updateUIState(isLoggedIn) {
             document.getElementById('headerAvatar').src = userAvatarUrl;
-
+            document.getElementById('loginDropdown').style.display = isLoggedIn ? 'none' : 'block';
+            
             // Hide Modal
             profileModal.style.opacity = '0';
-            profileModal.style.pointerEvents = 'none';
             setTimeout(() => {
                 profileModal.style.display = 'none';
             }, 700);
         }
 
+        // --- New Chat Logic ---
+        function startNewChat() {
+            welcomeScreen.style.display = 'flex';
+            welcomeScreen.style.opacity = '1';
+            messagesList.innerHTML = '';
+            userInput.value = '';
+            handleInput(userInput);
+            if(window.innerWidth < 768) toggleSidebar();
+        }
+
+        // --- File Upload Logic ---
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.type.startsWith('text/') || file.name.endsWith('.md') || file.name.endsWith('.json') || file.name.endsWith('.js')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const content = e.target.result;
+                    userInput.value = content;
+                    handleInput(userInput);
+                    showToast(`הקובץ ${file.name} נטען בהצלחה!`);
+                };
+                reader.readAsText(file);
+            } else {
+                showToast('ניתן להעלות רק קבצי טקסט כרגע', 'error');
+            }
+            fileInput.value = ''; 
+        });
+
+
+        // --- Core Functions ---
+
+        function handleInput(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = textarea.scrollHeight + 'px';
+            const text = textarea.value;
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById('statsWords').innerText = `${words} מילים`;
+        }
+
         window.fillInput = (text) => {
             userInput.value = text;
             userInput.focus();
-            userInput.style.height = '';
-            userInput.style.height = userInput.scrollHeight + 'px';
+            handleInput(userInput);
         };
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // --- Chat Logic ---
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const text = userInput.value.trim();
             if (!text) return;
 
-            if (welcomeScreen.style.display !== 'none') {
-                welcomeScreen.style.opacity = '0';
-                setTimeout(() => welcomeScreen.style.display = 'none', 500);
-            }
+            welcomeScreen.style.display = 'none';
+            welcomeScreen.style.opacity = '0';
 
             appendMessage('user', text);
+            const currentInput = text; 
             userInput.value = '';
             userInput.style.height = 'auto';
+            document.getElementById('statsWords').innerText = '0 מילים';
+            
             loadingState.classList.remove('hidden');
             scrollToBottom();
 
             try {
-                // הדמיית תגובה
                 const res = await fetch('/generate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -461,38 +474,51 @@
 
                 loadingState.classList.add('hidden');
                 appendMessage('ai', data.generatedText);
+                addToHistory(currentInput, data.generatedText);
 
             } catch (err) {
-                setTimeout(() => {
-                    loadingState.classList.add('hidden');
-                    const dummyResponse = "אני מודל דמו, אבל הטקסט שלך נקלט במערכת. כאן תופיע הגרסה הערוכה והמשודרגת של הטקסט שלך.";
-                    appendMessage('ai', dummyResponse);
-                }, 1500);
+                loadingState.classList.add('hidden');
+                appendMessage('ai', "שגיאת תקשורת. אנא נסה שנית.");
             }
         });
 
         function appendMessage(sender, text) {
             const msgDiv = document.createElement('div');
-            msgDiv.className = `flex gap-4 message-enter w-full ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            msgDiv.className = `flex gap-4 w-full ${sender === 'user' ? 'justify-end' : 'justify-start'} animate-slide-in`;
 
             if (sender === 'user') {
                 msgDiv.innerHTML = `
-                    <div class="glass-panel bg-[#282a2c]/80 text-[#e3e3e3] rounded-[22px] rounded-tl-[4px] px-6 py-4 max-w-[80%] text-right shadow-lg border-0">
+                    <div class="glass-panel bg-[#282a2c]/60 text-gray-200 rounded-2xl rounded-tl-none px-6 py-4 max-w-[85%] md:max-w-[70%] text-right border-0 shadow-lg">
                         ${text}
                     </div>
-                    <div class="w-10 h-10 rounded-full border-2 border-[#333] overflow-hidden flex-shrink-0 order-2 shadow-lg">
-                        <img src="${userAvatarUrl}" class="w-full h-full bg-[#131314] object-cover">
+                    <div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden flex-shrink-0 mt-1 shadow-md">
+                        <img src="${userAvatarUrl}" class="w-full h-full object-cover">
                     </div>
                 `;
             } else {
+                const msgId = 'ai-' + Date.now();
                 msgDiv.innerHTML = `
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#4b90ff] to-[#ff5546] p-[1px] flex-shrink-0 shadow-[0_0_15px_rgba(75,144,255,0.3)]">
-                         <div class="w-full h-full bg-[#131314] rounded-full flex items-center justify-center">
-                            <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" class="w-6 h-6">
-                         </div>
-                    </div>
-                    <div class="text-[#e3e3e3] leading-relaxed w-full max-w-[90%] prose text-right glass-panel p-6 rounded-[22px] rounded-tr-[4px] border-0">
-                        ${marked.parse(text)}
+                    <div class="flex gap-4 max-w-[95%] md:max-w-[85%]">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 p-[1px] flex-shrink-0 mt-1 shadow-[0_0_15px_rgba(75,144,255,0.3)]">
+                            <div class="w-full h-full bg-dark rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles text-sm text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2 w-full">
+                            <div class="glass-panel p-6 rounded-2xl rounded-tr-none border-white/10 relative group">
+                                <div id="${msgId}" class="prose prose-invert prose-p:text-gray-300 prose-headings:text-white max-w-none text-right">
+                                    ${marked.parse(text)}
+                                </div>
+                                <div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/5 opacity-80 transition-opacity flex-wrap">
+                                    <button onclick="copyText('${msgId}')" class="text-xs flex items-center gap-1 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg transition-colors text-gray-400 hover:text-white"><i class="fa-regular fa-copy"></i> העתק</button>
+                                    
+                                    <button onclick="shareWhatsApp('${msgId}')" class="text-xs flex items-center gap-1 bg-green-500/10 hover:bg-green-500/20 px-3 py-1.5 rounded-lg transition-colors text-green-400 hover:text-green-300"><i class="fa-brands fa-whatsapp"></i> וואטסאפ</button>
+                                    <button onclick="shareEmail('${msgId}')" class="text-xs flex items-center gap-1 bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg transition-colors text-blue-400 hover:text-blue-300"><i class="fa-regular fa-envelope"></i> מייל</button>
+                                    
+                                    <button onclick="downloadText('${msgId}')" class="text-xs flex items-center gap-1 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg transition-colors text-gray-400 hover:text-white"><i class="fa-solid fa-download"></i> שמור</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 `;
             }
@@ -501,18 +527,103 @@
             scrollToBottom();
         }
 
+        // --- History ---
+        function addToHistory(userText, aiText) {
+            const item = { id: Date.now(), user: userText, ai: aiText, date: new Date().toLocaleDateString('he-IL') };
+            history.unshift(item);
+            if (history.length > 20) history.pop();
+            localStorage.setItem('textStudioHistory', JSON.stringify(history));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            if (history.length === 0) {
+                historyList.innerHTML = '<div class="text-center text-gray-500 text-sm mt-10 opacity-50"><i class="fa-solid fa-box-open text-2xl mb-2"></i><br>ההיסטוריה ריקה</div>';
+                return;
+            }
+            historyList.innerHTML = history.map(item => `
+                <div onclick="loadHistoryItem(${item.id})" class="p-3 rounded-lg cursor-pointer hover:bg-white/5 transition-colors border-r-2 border-transparent hover:border-blue-500 group">
+                    <div class="text-xs text-blue-400 mb-1 flex justify-between"><span>${item.date}</span></div>
+                    <div class="text-sm text-gray-300 line-clamp-2 opacity-80 group-hover:opacity-100">${item.ai.replace(/<[^>]*>?/gm, '')}</div>
+                </div>
+            `).join('');
+        }
+
+        function loadHistoryItem(id) {
+            const item = history.find(i => i.id === id);
+            if (!item) return;
+            welcomeScreen.style.display = 'none';
+            messagesList.innerHTML = '';
+            appendMessage('user', item.user);
+            appendMessage('ai', item.ai);
+            if(window.innerWidth < 768) toggleSidebar();
+        }
+
+        function clearHistory() {
+            if(confirm('למחוק את כל ההיסטוריה?')) {
+                history = [];
+                localStorage.removeItem('textStudioHistory');
+                renderHistory();
+            }
+        }
+
+        // --- Utilities & Sharing ---
+        function copyText(id) {
+            navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => showToast('הטקסט הועתק ללוח'));
+        }
+        function shareWhatsApp(id) {
+            window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById(id).innerText)}`, '_blank');
+        }
+        function shareEmail(id) {
+            const text = document.getElementById(id).innerText;
+            const subject = "טיוטה מ-TextStudio AI";
+            window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, '_blank');
+        }
+        function downloadText(id) {
+            const blob = new Blob([document.getElementById(id).innerText], { type: "text/plain;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `TextStudio-${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+            showToast('הקובץ הורד בהצלחה');
+        }
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.style.borderColor = type === 'error' ? '#ef4444' : '#22c55e';
+            document.getElementById('toastIcon').className = type === 'error' ? 'fa-solid fa-circle-exclamation text-red-400' : 'fa-solid fa-circle-check text-green-400';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
         function scrollToBottom() {
             chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
         }
 
-        userInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                form.dispatchEvent(new Event('submit'));
-            }
-        });
+        // --- Voice ---
+        let recognition;
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'he-IL';
+            recognition.onstart = () => {
+                document.getElementById('listeningIndicator').classList.remove('hidden');
+                document.getElementById('listeningIndicator').classList.add('flex');
+                document.getElementById('voiceBtn').classList.add('text-red-400', 'recording-pulse');
+            };
+            recognition.onend = () => {
+                document.getElementById('listeningIndicator').classList.add('hidden');
+                document.getElementById('listeningIndicator').classList.remove('flex');
+                document.getElementById('voiceBtn').classList.remove('text-red-400', 'recording-pulse');
+            };
+            recognition.onresult = (e) => {
+                userInput.value += (userInput.value ? ' ' : '') + e.results[0][0].transcript;
+                handleInput(userInput);
+            };
+        }
+        function toggleVoice() {
+            if (!recognition) return alert('הדפדפן לא תומך בהקלדה קולית.');
+            recognition.start();
+        }
     </script>
-
 </body>
-
 </html>
