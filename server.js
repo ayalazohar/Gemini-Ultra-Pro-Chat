@@ -11,7 +11,7 @@ const app = express();
 const PORT = 3000;
 
 
-const API_KEY = 'AIzaSyCH7sOo-87BjDrPYh5fxwhrky2hGem89_Q'; 
+const API_KEY = 'AIzaSyArNO1VtfDRu779y0j_GCGysD8cIVpaMiM'; 
 
 app.use(cors());
 app.use(express.json());
@@ -40,7 +40,7 @@ app.post('/generate', async (req, res) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `נסח את הטקסט הבא כטקסט מקצועי:\n"${inputText}"` }] }]
+          contents: [{ parts: [{ text: `נסח על פי הסגנון המתבקש:\n"${inputText}"` }] }]
         })
       });
 
