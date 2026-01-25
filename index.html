@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✒️TextStudio AI - Smart Editor</title>
+    <title>TextStudio AI - Smart Editor</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2333CCFF'%3E%3Cpath d='M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z' /%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
     <style>
@@ -29,10 +32,22 @@
         }
 
         /* Scrollbar Styling */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #444746; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #5e5e5e; }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444746;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5e5e5e;
+        }
 
         /* Animations */
         .gradient-text {
@@ -43,7 +58,11 @@
             animation: shine 5s linear infinite;
         }
 
-        @keyframes shine { to { background-position: 300% center; } }
+        @keyframes shine {
+            to {
+                background-position: 300% center;
+            }
+        }
 
         .message-enter {
             animation: slideUpFade 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
@@ -51,7 +70,12 @@
             transform: translateY(20px);
         }
 
-        @keyframes slideUpFade { to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
         /* Glassmorphism Classes */
         .glass-panel {
@@ -69,16 +93,19 @@
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
-        
+
         .luxury-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             border-radius: 12px;
             padding: 1px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
@@ -89,30 +116,53 @@
             transform: translateY(-5px) scale(1.02);
             background: rgba(30, 30, 35, 0.8);
             border-color: rgba(66, 133, 244, 0.3);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 20px rgba(66, 133, 244, 0.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(66, 133, 244, 0.1);
         }
 
         .luxury-card .icon-box {
             transition: transform 0.4s ease;
         }
+
         .luxury-card:hover .icon-box {
             transform: scale(1.1) rotate(5deg);
         }
 
         /* Typing Indicator */
         .typing-dot {
-            width: 6px; height: 6px; background: #8e918f; border-radius: 50%;
+            width: 6px;
+            height: 6px;
+            background: #8e918f;
+            border-radius: 50%;
             animation: typing 1.4s infinite ease-in-out both;
         }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
 
         /* Profile Selection Hover */
         .profile-card {
             transition: all 0.3s ease;
             cursor: pointer;
         }
+
         .profile-card:hover {
             transform: translateY(-5px);
             border-color: #4b90ff;
@@ -120,30 +170,50 @@
         }
 
         /* Markdown Styles */
-        .prose strong { color: #8ab4f8; font-weight: 600; }
-        .prose p { margin-bottom: 0.8em; line-height: 1.6; }
-        .prose code { background: #2d2f31; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #ff8b8b; }
+        .prose strong {
+            color: #8ab4f8;
+            font-weight: 600;
+        }
+
+        .prose p {
+            margin-bottom: 0.8em;
+            line-height: 1.6;
+        }
+
+        .prose code {
+            background: #2d2f31;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #ff8b8b;
+        }
     </style>
 </head>
+
 <body class="relative">
 
-    <div id="profileModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1012] transition-all duration-700">
+    <div id="profileModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1012] transition-all duration-700">
         <div class="text-center w-full max-w-2xl px-6">
             <h1 class="text-4xl md:text-5xl font-bold mb-2 gradient-text pb-2">ברוכים הבאים</h1>
             <p class="text-gray-400 mb-10 text-lg">מי את/ה?</p>
-            
+
             <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
-                <div onclick="selectProfile('male')" class="profile-card glass-panel p-6 rounded-2xl w-64 border border-[#333] hover:bg-[#252627]">
+                <div onclick="selectProfile('male')"
+                    class="profile-card glass-panel p-6 rounded-2xl w-64 border border-[#333] hover:bg-[#252627]">
                     <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-blue-500/10 p-1">
-                        <img src="https://eyaldrori.co.il/wp-content/uploads/2020/09/1-1-300x300.jpg" class="w-full h-full rounded-full object-cover">
+                        <img src="https://eyaldrori.co.il/wp-content/uploads/2020/09/1-1-300x300.jpg"
+                            class="w-full h-full rounded-full object-cover">
                     </div>
                     <h3 class="text-xl font-medium text-white">גבר</h3>
                     <p class="text-sm text-gray-500 mt-2">להמשך</p>
                 </div>
 
-                <div onclick="selectProfile('female')" class="profile-card glass-panel p-6 rounded-2xl w-64 border border-[#333] hover:bg-[#252627]">
+                <div onclick="selectProfile('female')"
+                    class="profile-card glass-panel p-6 rounded-2xl w-64 border border-[#333] hover:bg-[#252627]">
                     <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-pink-500/10 p-1">
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka" class="w-full h-full rounded-full object-cover">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Grace"
+                            class="w-full h-full rounded-full object-cover">
                     </div>
                     <h3 class="text-xl font-medium text-white">אישה</h3>
                     <p class="text-sm text-gray-500 mt-2">להמשך</p>
@@ -157,7 +227,9 @@
             <span class="text-white font-bold text-xl tracking-wide flex items-center gap-2">
                 <i class="fa-solid fa-pen-nib text-blue-400"></i> TextStudio
             </span>
-            <span class="text-[10px] uppercase tracking-wider bg-[#333] text-gray-300 px-2 py-0.5 rounded-full font-bold">Pro Editor</span>
+            <span
+                class="text-[10px] uppercase tracking-wider bg-[#333] text-gray-300 px-2 py-0.5 rounded-full font-bold">Pro
+                Editor</span>
         </div>
         <div class="flex items-center gap-3">
             <div class="text-right hidden md:block">
@@ -171,16 +243,19 @@
     </div>
 
     <div id="chatContainer" class="flex-1 overflow-y-auto px-4 pb-4 w-full max-w-4xl mx-auto scroll-smooth mt-2">
-        <div id="welcomeScreen" class="h-full flex flex-col justify-center items-start pt-10 pb-20 transition-all duration-500">
+        <div id="welcomeScreen"
+            class="h-full flex flex-col justify-center items-start pt-10 pb-20 transition-all duration-500">
             <div class="mb-6 inline-block p-3 rounded-2xl bg-[#1e1f20] border border-[#333]">
                 <i class="fa-solid fa-feather-pointed text-2xl text-blue-400"></i>
             </div>
-            <h1 class="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-l from-white via-gray-200 to-gray-500 tracking-tight leading-tight">
+            <h1
+                class="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-l from-white via-gray-200 to-gray-500 tracking-tight leading-tight">
                 היי,<br>
                 <span class="gradient-text">איך ננסח את זה?</span>
             </h1>
-            
-            <p class="text-xl text-gray-400 mb-10 h-8 font-light" id="sloganText">אתם כותבים את הטיוטה, אני דואג לכל השאר.</p>
+
+            <p class="text-xl text-gray-400 mb-10 h-8 font-light" id="sloganText">אתם כותבים את הטיוטה, אני דואג לכל
+                השאר.</p>
 
             <div class="w-full mt-2">
                 <div class="flex items-center gap-3 mb-5">
@@ -191,48 +266,64 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                    
-                    <button onclick="fillInput('שכתב את הטקסט הבא בסגנון רשמי, מקצועי ומכובד:')" class="luxury-card group text-right p-5 rounded-2xl">
+
+                    <button onclick="fillInput('שכתב את הטקסט הבא בסגנון רשמי, מקצועי ומכובד:')"
+                        class="luxury-card group text-right p-5 rounded-2xl">
                         <div class="flex justify-between items-start mb-2">
-                            <div class="icon-box w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20 group-hover:bg-blue-500/20 group-hover:border-blue-500/40">
+                            <div
+                                class="icon-box w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20 group-hover:bg-blue-500/20 group-hover:border-blue-500/40">
                                 <i class="fa-solid fa-briefcase text-blue-400"></i>
                             </div>
-                            <i class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-blue-400 text-sm"></i>
+                            <i
+                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-blue-400 text-sm"></i>
                         </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-blue-300 transition-colors">רשמי ומקצועי</h3>
+                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-blue-300 transition-colors">רשמי
+                            ומקצועי</h3>
                         <p class="text-gray-400 text-sm font-light">למיילים, מכתבים ומסמכים חשובים</p>
                     </button>
 
-                    <button onclick="fillInput('הפוך את הטקסט הבא לשיווקי, משכנע ומוכר:')" class="luxury-card group text-right p-5 rounded-2xl">
+                    <button onclick="fillInput('הפוך את הטקסט הבא לשיווקי, משכנע ומוכר:')"
+                        class="luxury-card group text-right p-5 rounded-2xl">
                         <div class="flex justify-between items-start mb-2">
-                            <div class="icon-box w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/20 group-hover:bg-purple-500/20 group-hover:border-purple-500/40">
+                            <div
+                                class="icon-box w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/20 group-hover:bg-purple-500/20 group-hover:border-purple-500/40">
                                 <i class="fa-solid fa-bullhorn text-purple-400"></i>
                             </div>
-                            <i class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-purple-400 text-sm"></i>
+                            <i
+                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-purple-400 text-sm"></i>
                         </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-purple-300 transition-colors">שיווקי ומשכנע</h3>
+                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-purple-300 transition-colors">
+                            שיווקי ומשכנע</h3>
                         <p class="text-gray-400 text-sm font-light">קופירייטינג, מודעות ומכירות</p>
                     </button>
 
-                    <button onclick="fillInput('כתוב את זה בסגנון יצירתי, קליל, שנון וזורם:')" class="luxury-card group text-right p-5 rounded-2xl">
+                    <button onclick="fillInput('כתוב את זה בסגנון יצירתי, קליל, שנון וזורם:')"
+                        class="luxury-card group text-right p-5 rounded-2xl">
                         <div class="flex justify-between items-start mb-2">
-                            <div class="icon-box w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center border border-pink-500/20 group-hover:bg-pink-500/20 group-hover:border-pink-500/40">
+                            <div
+                                class="icon-box w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center border border-pink-500/20 group-hover:bg-pink-500/20 group-hover:border-pink-500/40">
                                 <i class="fa-solid fa-file-pen text-pink-400"></i>
                             </div>
-                            <i class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-pink-400 text-sm"></i>
+                            <i
+                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-pink-400 text-sm"></i>
                         </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-pink-300 transition-colors">יצירתי וקליל</h3>
+                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-pink-300 transition-colors">יצירתי
+                            וקליל</h3>
                         <p class="text-gray-400 text-sm font-light">לבלוגים, סושיאל ותוכן ויראלי</p>
                     </button>
 
-                    <button onclick="fillInput('פשט את הטקסט והסבר אותו במילים פשוטות וברורות:')" class="luxury-card group text-right p-5 rounded-2xl">
+                    <button onclick="fillInput('פשט את הטקסט והסבר אותו במילים פשוטות וברורות:')"
+                        class="luxury-card group text-right p-5 rounded-2xl">
                         <div class="flex justify-between items-start mb-2">
-                            <div class="icon-box w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center border border-green-500/20 group-hover:bg-green-500/20 group-hover:border-green-500/40">
+                            <div
+                                class="icon-box w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center border border-green-500/20 group-hover:bg-green-500/20 group-hover:border-green-500/40">
                                 <i class="fa-solid fa-spell-check text-green-400"></i>
                             </div>
-                            <i class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-green-400 text-sm"></i>
+                            <i
+                                class="fa-solid fa-arrow-left -ml-1 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all text-green-400 text-sm"></i>
                         </div>
-                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-green-300 transition-colors">פישוט והבהרה</h3>
+                        <h3 class="text-white font-bold text-lg mb-1 group-hover:text-green-300 transition-colors">פישוט
+                            והבהרה</h3>
                         <p class="text-gray-400 text-sm font-light">הסברים פשוטים בגובה העיניים</p>
                     </button>
 
@@ -241,7 +332,7 @@
         </div>
 
         <div id="messagesList" class="flex flex-col gap-6 pb-32 pt-10"></div>
-        
+
         <div id="loadingState" class="hidden flex items-start gap-4 mt-4 px-4">
             <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-red-500 p-[1px] animate-spin-slow">
                 <div class="w-full h-full bg-[#131314] rounded-full flex items-center justify-center">
@@ -256,17 +347,20 @@
         </div>
     </div>
 
-    <div class="w-full bg-gradient-to-t from-[#0f1012] via-[#0f1012] to-transparent pt-12 pb-6 px-4 fixed bottom-0 z-40">
+    <div
+        class="w-full bg-gradient-to-t from-[#0f1012] via-[#0f1012] to-transparent pt-12 pb-6 px-4 fixed bottom-0 z-40">
         <div class="max-w-4xl mx-auto">
             <form id="chatForm" class="relative group">
-                <div class="glass-panel rounded-3xl transition-all duration-300 group-focus-within:border-blue-500/50 group-focus-within:shadow-[0_0_20px_rgba(66,133,244,0.15)] flex items-end p-2">
-                    <button type="button" class="p-3 text-gray-400 hover:text-white transition-colors hidden md:block" title="העלאת קובץ">
+                <div
+                    class="glass-panel rounded-3xl transition-all duration-300 group-focus-within:border-blue-500/50 group-focus-within:shadow-[0_0_20px_rgba(66,133,244,0.15)] flex items-end p-2">
+                    <button type="button" class="p-3 text-gray-400 hover:text-white transition-colors hidden md:block"
+                        title="העלאת קובץ">
                         <i class="fa-solid fa-paperclip text-lg"></i>
                     </button>
                     <textarea id="userInput" rows="1" placeholder="הדבק כאן את הטקסט שלך..." required
                         class="w-full bg-transparent border-none focus:ring-0 p-3 max-h-[150px] overflow-y-auto text-white placeholder-gray-500 resize-none"
                         oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"></textarea>
-                    <button type="submit" id="sendBtn" 
+                    <button type="submit" id="sendBtn"
                         class="p-3 bg-white text-black rounded-full hover:bg-blue-100 transition-all shadow-lg flex items-center justify-center min-w-[44px] min-h-[44px] transform active:scale-95">
                         <i class="fa-solid fa-arrow-up text-sm"></i>
                     </button>
@@ -286,7 +380,7 @@
         const loadingState = document.getElementById('loadingState');
         const chatContainer = document.getElementById('chatContainer');
         const profileModal = document.getElementById('profileModal');
-        
+
         let userAvatarUrl = '';
         let userName = '';
 
@@ -310,7 +404,7 @@
 
         // Profile Selection - Exact Image Sync
         const MALE_IMG = "https://eyaldrori.co.il/wp-content/uploads/2020/09/1-1-300x300.jpg";
-        const FEMALE_IMG = "https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka";
+        const FEMALE_IMG = "https://api.dicebear.com/7.x/avataaars/svg?seed=Grace";
 
         function selectProfile(gender) {
             if (gender === 'male') {
@@ -322,9 +416,9 @@
                 userName = 'משתמשת';
                 document.getElementById('userGreeting').innerText = 'שלום, משתמשת';
             }
-            
+
             document.getElementById('headerAvatar').src = userAvatarUrl;
-            
+
             // Hide Modal
             profileModal.style.opacity = '0';
             profileModal.style.pointerEvents = 'none';
@@ -336,7 +430,7 @@
         window.fillInput = (text) => {
             userInput.value = text;
             userInput.focus();
-            userInput.style.height = ''; 
+            userInput.style.height = '';
             userInput.style.height = userInput.scrollHeight + 'px';
         };
 
@@ -364,7 +458,7 @@
                     body: JSON.stringify({ text })
                 });
                 const data = await res.json();
-                
+
                 loadingState.classList.add('hidden');
                 appendMessage('ai', data.generatedText);
 
@@ -379,9 +473,9 @@
 
         function appendMessage(sender, text) {
             const msgDiv = document.createElement('div');
-            msgDiv.className = `flex gap-4 message-enter w-full ${sender==='user'?'justify-end':'justify-start'}`;
+            msgDiv.className = `flex gap-4 message-enter w-full ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
 
-            if(sender === 'user') {
+            if (sender === 'user') {
                 msgDiv.innerHTML = `
                     <div class="glass-panel bg-[#282a2c]/80 text-[#e3e3e3] rounded-[22px] rounded-tl-[4px] px-6 py-4 max-w-[80%] text-right shadow-lg border-0">
                         ${text}
@@ -412,7 +506,7 @@
         }
 
         userInput.addEventListener('keydown', (e) => {
-            if(e.key==='Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
                 form.dispatchEvent(new Event('submit'));
             }
@@ -420,4 +514,5 @@
     </script>
 
 </body>
+
 </html>
